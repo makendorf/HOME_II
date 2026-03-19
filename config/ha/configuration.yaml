@@ -1,0 +1,113 @@
+# Home Assistant Configuration
+# Эта конфигурация отправляет состояния устройств в AI сервис
+
+# REST команды для отправки данных в AI сервис
+rest_command:
+  send_devices_to_ai:
+    url: http://localhost:8000/api/ha/data
+    method: POST
+    content_type: 'application/json'
+    payload: '{"devices": {{ states | list | tojson }}, "timestamp": "{{ now().isoformat() }}"}'
+
+# Автоматизация периодической отправки состояний устройств
+automation:
+  - alias: "Send device states to AI periodically"
+    description: "Отправка состояний всех устройств в AI сервис каждые 5 минут"
+    trigger:
+      - platform: time_pattern
+        minutes: '/5'
+    action:
+      - action: rest_command.send_devices_to_ai
+    mode: single
+
+  - alias: "Send device state change to AI"
+    description: "Отправка изменений устройств в AI сервис"
+    trigger:
+      - platform: state
+        entity_id:
+          - light.living_room
+          - light.bedroom
+          - light.kitchen
+          - climate.thermostat
+          - switch.tv
+          - cover.curtains
+    action:
+      - action: rest_command.send_devices_to_ai
+        data:
+          devices: >
+            {{ [states[trigger.entity_id]] | tojson }}
+    mode: queued
+
+# Сенсоры для мониторинга AI сервиса
+sensor:
+  - platform: rest
+    name: "AI Service Status"
+    resource: http://localhost:8000/api/health
+    method: GET
+    value_template: '{{ value_json.status }}'
+    json_attributes:
+      - llm_available
+      - ha_connected
+    scan_interval: 30
+
+# Группы устройств для удобного управления
+group:
+  lights:
+    name: Свет
+    entities:
+      - light.living_room
+      - light.bedroom
+      - light.kitchen
+      - light.hallway
+  
+  climate:
+    name: Климат
+    entities:
+      - climate.thermostat
+      - fan.bedroom
+      - humidifier.living_room
+  
+  entertainment:
+    name: Развлечения
+    entities:
+      - media_player.tv
+      - media_player.speaker
+      - switch.tv
+  
+  covers:
+    name: Шторы
+    entities:
+      - cover.curtains_living_room
+      - cover.curtains_bedroom
+
+# Сценарии (опционально, могут использоваться ИИ)
+script:
+  good_morning:
+    alias: "Доброе утро"
+    sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.bedroom
+        data:
+          brightness_pct: 50
+          color_temp: 4000
+      - action: cover.open_cover
+        target:
+          entity_id: cover.bedroom
+  
+  good_night:
+    alias: "Спокойной ночи"
+    sequence:
+      - action: light.turn_off
+        target:
+          entity_id: all_lights
+      - action: cover.close_cover
+        target:
+          entity_id: all_covers
+      - action: switch.turn_off
+        target:
+          entity_id: switch.tv
+
+# Настройка безопасности
+# Важно: создайте long-lived access token в профиле пользователя HA
+# и добавьте его в переменные окружения или secrets.yaml

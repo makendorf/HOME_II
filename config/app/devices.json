@@ -1,0 +1,148 @@
+{
+  "devices": [
+    {
+      "entity_id": "light.living_room",
+      "friendly_name": "Свет в гостиной",
+      "type": "light",
+      "room": "living_room",
+      "supported_features": ["brightness", "color_temp", "color"],
+      "default_brightness": 200,
+      "default_color_temp": 4000
+    },
+    {
+      "entity_id": "light.bedroom",
+      "friendly_name": "Свет в спальне",
+      "type": "light",
+      "room": "bedroom",
+      "supported_features": ["brightness", "color_temp"],
+      "default_brightness": 150,
+      "default_color_temp": 3500
+    },
+    {
+      "entity_id": "light.kitchen",
+      "friendly_name": "Свет на кухне",
+      "type": "light",
+      "room": "kitchen",
+      "supported_features": ["brightness"],
+      "default_brightness": 255
+    },
+    {
+      "entity_id": "light.hallway",
+      "friendly_name": "Свет в коридоре",
+      "type": "light",
+      "room": "hallway",
+      "supported_features": ["brightness"],
+      "default_brightness": 180
+    },
+    {
+      "entity_id": "climate.thermostat",
+      "friendly_name": "Термостат",
+      "type": "climate",
+      "room": "living_room",
+      "supported_features": ["target_temperature", "hvac_mode", "fan_mode"],
+      "min_temp": 15,
+      "max_temp": 30,
+      "default_temp": 22
+    },
+    {
+      "entity_id": "fan.bedroom",
+      "friendly_name": "Вентилятор в спальне",
+      "type": "fan",
+      "room": "bedroom",
+      "supported_features": ["speed", "oscillate"],
+      "speed_count": 3
+    },
+    {
+      "entity_id": "humidifier.living_room",
+      "friendly_name": "Увлажнитель",
+      "type": "humidifier",
+      "room": "living_room",
+      "supported_features": ["humidity", "mode"],
+      "min_humidity": 30,
+      "max_humidity": 70,
+      "default_humidity": 45
+    },
+    {
+      "entity_id": "cover.curtains_living_room",
+      "friendly_name": "Шторы в гостиной",
+      "type": "cover",
+      "room": "living_room",
+      "supported_features": ["open", "close", "set_position"]
+    },
+    {
+      "entity_id": "cover.curtains_bedroom",
+      "friendly_name": "Шторы в спальне",
+      "type": "cover",
+      "room": "bedroom",
+      "supported_features": ["open", "close", "set_position"]
+    },
+    {
+      "entity_id": "media_player.tv",
+      "friendly_name": "Телевизор",
+      "type": "media_player",
+      "room": "living_room",
+      "supported_features": ["turn_on", "turn_off", "volume_set", "select_source"]
+    },
+    {
+      "entity_id": "switch.tv",
+      "friendly_name": "Розетка ТВ",
+      "type": "switch",
+      "room": "living_room",
+      "supported_features": []
+    },
+    {
+      "entity_id": "sensor.living_room_temperature",
+      "friendly_name": "Температура в гостиной",
+      "type": "sensor",
+      "room": "living_room",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature"
+    },
+    {
+      "entity_id": "sensor.bedroom_temperature",
+      "friendly_name": "Температура в спальне",
+      "type": "sensor",
+      "room": "bedroom",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature"
+    },
+    {
+      "entity_id": "sensor.outdoor_temperature",
+      "friendly_name": "Температура на улице",
+      "type": "sensor",
+      "room": "outdoor",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature"
+    },
+    {
+      "entity_id": "sensor.living_room_humidity",
+      "friendly_name": "Влажность в гостиной",
+      "type": "sensor",
+      "room": "living_room",
+      "unit_of_measurement": "%",
+      "device_class": "humidity"
+    }
+  ],
+  "rooms": {
+    "living_room": {
+      "name": "Гостиная",
+      "devices": ["light.living_room", "climate.thermostat", "humidifier.living_room", "cover.curtains_living_room", "media_player.tv", "switch.tv"]
+    },
+    "bedroom": {
+      "name": "Спальня",
+      "devices": ["light.bedroom", "fan.bedroom", "cover.curtains_bedroom"]
+    },
+    "kitchen": {
+      "name": "Кухня",
+      "devices": ["light.kitchen"]
+    },
+    "hallway": {
+      "name": "Коридор",
+      "devices": ["light.hallway"]
+    },
+    "outdoor": {
+      "name": "Улица",
+      "devices": ["sensor.outdoor_temperature"]
+    }
+  }
+}

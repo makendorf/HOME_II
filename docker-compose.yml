@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # Home Assistant (опционально, если используется отдельный экземпляр)
+  homeassistant:
+    image: homeassistant/home-assistant:latest
+    container_name: homeassistant
+    restart: unless-stopped
+    volumes:
+      - ./config/ha:/config
+      - /etc/localtime:/etc/localtime:ro
+    network_mode: host
+    environment:
+      - TZ=Europe/Moscow
+    profiles:
+      - ha
+
+  # Python сервис умного дома
+  smart-home-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smart-home-ai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config/app:/app/config
+      - ./logs:/app/logs
+    environment:
+      - HA_URL=http://host.docker.internal:8123
+      - HA_TOKEN=${HA_TOKEN}
+      - LLM_URL=http://host.docker.internal:1234
+      - LLM_MODEL=qwen-2.5-7b
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - DEBUG=false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - homeassistant
+    profiles:
+      - app
+
+  # LMStudio (требует ручной установки модели)
+  lmstudio:
+    image: ghcr.io/lmstudio-ai/lmstudio:latest
+    container_name: lmstudio
+    restart: unless-stopped
+    ports:
+      - "1234:1234"
+    volumes:
+      - ./config/lmstudio:/app/config
+      - lmstudio-models:/app/models
+    environment:
+      - LMSTUDIO_MODEL=qwen-2.5-7b
+      - LMSTUDIO_PORT=1234
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles:
+      - llm
+
+volumes:
+  lmstudio-models:
+    driver: local
+
+networks:
+  default:
+    name: smart-home-network

@@ -1,0 +1,138 @@
+# Конфигурация приложения умного дома
+
+# Настройки устройств
+devices:
+  # Свет
+  - entity_id: light.living_room
+    name: "Свет в гостиной"
+    room: "living_room"
+    type: "light"
+    
+  - entity_id: light.bedroom
+    name: "Свет в спальне"
+    room: "bedroom"
+    type: "light"
+    
+  - entity_id: light.kitchen
+    name: "Свет на кухне"
+    room: "kitchen"
+    type: "light"
+    
+  - entity_id: light.hallway
+    name: "Свет в коридоре"
+    room: "hallway"
+    type: "light"
+
+  # Климат
+  - entity_id: climate.thermostat
+    name: "Термостат"
+    room: "living_room"
+    type: "climate"
+    
+  - entity_id: fan.bedroom
+    name: "Вентилятор в спальне"
+    room: "bedroom"
+    type: "fan"
+    
+  - entity_id: humidifier.living_room
+    name: "Увлажнитель"
+    room: "living_room"
+    type: "humidifier"
+
+  # Шторы
+  - entity_id: cover.curtains_living_room
+    name: "Шторы в гостиной"
+    room: "living_room"
+    type: "cover"
+    
+  - entity_id: cover.curtains_bedroom
+    name: "Шторы в спальне"
+    room: "bedroom"
+    type: "cover"
+
+  # Развлечения
+  - entity_id: media_player.tv
+    name: "Телевизор"
+    room: "living_room"
+    type: "media_player"
+    
+  - entity_id: switch.tv
+    name: "Розетка ТВ"
+    room: "living_room"
+    type: "switch"
+
+  # Датчики
+  - entity_id: sensor.living_room_temperature
+    name: "Температура в гостиной"
+    room: "living_room"
+    type: "sensor"
+    
+  - entity_id: sensor.bedroom_temperature
+    name: "Температура в спальне"
+    room: "bedroom"
+    type: "sensor"
+    
+  - entity_id: sensor.outdoor_temperature
+    name: "Температура на улице"
+    room: "outdoor"
+    type: "sensor"
+
+# Комнаты
+rooms:
+  - id: living_room
+    name: "Гостиная"
+    
+  - id: bedroom
+    name: "Спальня"
+    
+  - id: kitchen
+    name: "Кухня"
+    
+  - id: hallway
+    name: "Коридор"
+    
+  - id: outdoor
+    name: "Улица"
+
+# Настройки ИИ
+ai:
+  # Системный промпт (переопределяет стандартный)
+  system_prompt: null  # Использовать промпт по умолчанию
+  
+  # Максимальное количество действий за один запрос
+  max_actions_per_request: 5
+  
+  # Таймаут ожидания ответа от ИИ (секунды)
+  response_timeout: 30
+  
+  # Порог уверенности для автоматического выполнения
+  confidence_threshold: 0.7
+  
+  # Требовать подтверждение для действий с низкой уверенностью
+  require_confirmation_low_confidence: true
+
+# Настройки Яндекс Станции
+yandex:
+  # Путь webhook
+  webhook_path: "/api/yandex/webhook"
+  
+  # Таймаут сессии (секунды)
+  session_timeout: 300
+  
+  # Включить логирование запросов
+  enable_logging: true
+  
+  # Приветственная фраза
+  welcome_message: "Здравствуйте! Я ваш умный домашний ассистент. Чем могу помочь?"
+
+# Логирование
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Логирование в файл
+  file:
+    enabled: true
+    path: "logs/app.log"
+    max_size_mb: 10
+    backup_count: 5
